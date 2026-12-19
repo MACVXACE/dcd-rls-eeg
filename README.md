@@ -1,5 +1,7 @@
 # Fixed-Point Ridge DCD-RLS Adaptive Filtering for Wearable EEG
 
+**Verified result:** integer ridge DCD-RLS beat unregularised DCD-RLS (18/18 cells), QR-RLS (18/18), and NLMS (17/18) on semi-synthetic EEG; on 23 real PhysioNet recordings, the pre-registered P1 test failed (−2.116 dB vs. NLMS).
+
 Code, output logs and LaTeX sources for the preprint *Fixed-Point Ridge DCD-RLS Adaptive Filtering for Wearable EEG: Hardware Fidelity and Real-Data Comparison Against NLMS* (Varun Bajpai).
 
 Every number in the paper is printed by one of the scripts below. The supplement (`supplement.tex`) maps each number to the line of the log file that prints it.

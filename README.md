@@ -1,6 +1,6 @@
 # Fixed-Point Ridge DCD-RLS Adaptive Filtering for Wearable EEG
 
-**Verified result:** integer ridge DCD-RLS beat unregularised DCD-RLS (18/18 cells), QR-RLS (18/18), and NLMS (17/18) on semi-synthetic EEG; on 23 real PhysioNet recordings, the pre-registered P1 test failed (−2.116 dB vs. NLMS).
+**Verified result:** integer ridge DCD-RLS beat unregularised DCD-RLS (18/18 cells), QR-RLS (18/18), and NLMS (17/18) on semi-synthetic EEG; on 23 real PhysioNet recordings, the pre-specified P1 test failed (−2.116 dB vs. NLMS).
 
 Code, output logs and LaTeX sources for the preprint *Fixed-Point Ridge DCD-RLS Adaptive Filtering for Wearable EEG: Hardware Fidelity and Real-Data Comparison Against NLMS* (Varun Bajpai).
 
@@ -24,11 +24,10 @@ Every number in the paper is printed by one of the scripts below. The supplement
 | `supplement.tex` | Supplementary material (compile with XeLaTeX) |
 | `supplement.pdf` | Supplementary material, compiled from `supplement.tex` with XeLaTeX |
 | `LICENSE` | MIT licence |
-| `push_to_github.sh` | One-time script that publishes this folder to GitHub (macOS zsh) |
 
 ## Requirements
 
-The logged runs used Python 3.13.17, NumPy 2.5.4 and SciPy 1.18.1 (see the log headers).
+The logged Stage 3 and Stage 4 runs used Python 3.13.17, NumPy 2.5.4 and SciPy 1.18.1; the Stage 2 run used Python 3.13.18, NumPy 2.5.3 and SciPy 1.18.1 (see the log headers).
 
 ```
 pip3 install numpy scipy wfdb pandas matplotlib
@@ -100,7 +99,6 @@ All Stage 4 and Stage 5 analyses are exploratory, with unadjusted p-values.
 | `supplement.pdf` | `721ccdd1545293f4…` |
 | `physionet_tradeoff.pdf` | `73e41e79cb331a0f…` |
 | `LICENSE` | `02cc46b3c9ab8454…` |
-| `push_to_github.sh` | `256f3fc2939dda1c…` |
 
 Three of these hashes are also recorded inside the logs:
 

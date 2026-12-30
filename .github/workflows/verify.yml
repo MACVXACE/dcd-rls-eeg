@@ -1,0 +1,34 @@
+name: verify
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+      - name: Files match the README checksum table
+        run: |
+          sed -nE 's/^\| `([^`]+)` \| `([0-9a-f]{16})…` \|$/\1 \2/p' README.md > "$RUNNER_TEMP/table"
+          test -s "$RUNNER_TEMP/table"
+          while read -r file want; do
+            got=$(sha256sum "$file" | cut -c1-16)
+            echo "$file $got"
+            [ "$got" = "$want" ] || { echo "::error::$file does not match README.md"; exit 1; }
+          done < "$RUNNER_TEMP/table"
+      # NumPy and SciPy versions from the Stage 3 and 4 log headers.
+      - name: Install
+        run: pip install -q numpy==2.5.4 scipy==1.18.1 pandas==3.1.2 matplotlib==3.11.2
+      # Stages 2 to 4 need the datasets and hours of compute. Stage 5 only reads the committed Stage 4 log.
+      - name: Stage 5 reproduces its committed log
+        run: |
+          python3 stage5_tradeoff_figure.py stage4_stdout.txt > "$RUNNER_TEMP/stage5.txt"
+          diff "$RUNNER_TEMP/stage5.txt" stage5_stdout.txt

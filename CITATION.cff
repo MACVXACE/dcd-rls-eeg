@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+message: "If you use this code, please cite it as below, together with both datasets named in the README."
+type: software
+title: "Fixed-Point Ridge DCD-RLS Adaptive Filtering for Wearable EEG"
+abstract: >-
+  Code, output logs and LaTeX sources for the preprint "Fixed-Point Ridge DCD-RLS Adaptive Filtering
+  for Wearable EEG: Hardware Fidelity and Real-Data Comparison Against NLMS". On semi-synthetic EEG,
+  integer ridge DCD-RLS beat unregularised DCD-RLS and QR-RLS in 18 of 18 cells and NLMS in 17 of 18.
+  On 23 real PhysioNet recordings the pre-specified P1 test failed (-2.116 dB vs. NLMS).
+authors:
+  - family-names: Bajpai
+    given-names: Varun
+    orcid: "https://orcid.org/0009-0008-3604-7579"
+license: MIT
+repository-code: "https://github.com/MACVXACE/dcd-rls-eeg"
+keywords:
+  - EEG
+  - motion artifact
+  - adaptive filtering
+  - RLS
+  - dichotomous coordinate descent
+  - fixed-point
